@@ -1,0 +1,282 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; img-src 'self'; base-uri 'none'; form-action 'none'">
+<meta name="referrer" content="no-referrer">
+<title>Hibela: see who is open to meeting, right where you are</title>
+<meta name="description" content="A dating app for people who are already out. Check in at a place, and see who there is open to meeting.">
+<link rel="canonical" href="https://hibela.com/">
+<meta property="og:title" content="Hibela: see who is open to meeting, right where you are">
+<meta property="og:description" content="A dating app for people who are already out. Check in at a place, and see who there is open to meeting.">
+<meta property="og:url" content="https://hibela.com/">
+<meta property="og:type" content="website">
+<meta property="og:image" content="https://hibela.com/share.png">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="/flame.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="/icon.png">
+<style>
+:root{color-scheme:light dark;--bg:#FAF7F9;--card:#FFFFFF;--raised:#F1EBF0;--text:#1D151F;--muted:#655A69;--line:#DDD3DB;--link:#BD3510;--on:#FFFFFF;--sky:#CFD3F0;--pavement:#B4AFC4;--teal:#1C646B;--brick:#A32E12;--mustard:#E2AA35;--rose:#EFB7B4;--link-2:#BD3510;--lamp:#FFE3A6;--frame:#2A1F2D;--slat:#8D8799;--slat-line:#6F697C;--signs:"Avenir Next Condensed","Bahnschrift Condensed",Bahnschrift,"Roboto Condensed","Arial Narrow",sans-serif-condensed,sans-serif}
+@media (prefers-color-scheme:dark){:root{--bg:#0E0B0F;--card:#19141B;--raised:#241C27;--text:#F6EFF4;--muted:#A99BAE;--line:#33283A;--link:#FF5A36;--on:#1A0B06;--sky:#1C1730;--pavement:#332C44;--teal:#174F55;--brick:#7E2712;--mustard:#C08A22;--rose:#C98A8B;--link-2:#BD3510;--lamp:#FFD27A;--frame:#120E14;--slat:#575066;--slat-line:#3E384C}}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--text);font:17px/1.55 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+.in-page{max-width:1160px;margin:0 auto;padding:clamp(48px,7vw,96px) clamp(18px,4vw,40px)}
+h1,h2,h3{font-family:var(--signs);font-stretch:condensed;font-weight:800;text-wrap:balance}
+h2{font-size:clamp(2rem,4.2vw,3.2rem);line-height:1;margin:0 0 14px;max-width:16ch}
+h3{font-size:1.45rem;line-height:1.15}
+a{color:inherit;text-decoration-color:var(--link);text-decoration-thickness:2px;text-underline-offset:4px;overflow-wrap:anywhere}
+a:hover{text-decoration-thickness:4px}
+:focus-visible{outline:3px solid var(--link);outline-offset:3px}
+.tel{white-space:nowrap}
+.skip{position:absolute;left:-9999px}
+.skip:focus{left:16px;top:12px;background:var(--bg);padding:8px 12px;z-index:1}
+.top{display:flex;flex-wrap:wrap;gap:6px 26px;align-items:center;padding:14px clamp(18px,4vw,40px);max-width:1160px;margin:0 auto}
+.top a{text-decoration:none;font-weight:600;padding:6px 0}
+.top a:hover{text-decoration:underline}
+.top .home-link{display:flex;align-items:center;gap:6px;font:800 1.75rem/1 var(--signs);margin-right:auto}
+.home-link svg{width:30px;height:30px;fill:var(--link)}
+.foot{border-top:3px solid var(--text)}
+.foot .in-page{padding-block:32px 56px;display:grid;grid-template-columns:1fr 1fr;gap:20px 56px;font-size:.97rem}
+.foot ul{list-style:none;margin:0;padding:0;display:flex;flex-wrap:wrap;gap:4px 22px}
+.foot li a{display:inline-block;padding:5px 0}
+.foot p{margin:0 0 8px}
+.doc{max-width:44rem;margin:0 auto;padding:clamp(28px,5vw,56px) 20px 88px}
+.doc h1{font-size:clamp(2.6rem,7vw,4rem);line-height:.95;margin:0 0 8px}
+.doc h2{font-size:1.7rem;line-height:1.1;margin:44px 0 8px;max-width:none;scroll-margin-top:16px}
+.doc .date{color:var(--muted);margin:0 0 26px}
+.doc p{margin:10px 0}
+.doc ul,.doc ol{margin:0;padding-left:22px}
+.doc li{margin:6px 0}
+.short{background:var(--card);border:1px solid var(--line);padding:18px 22px}
+.short p{margin:0 0 6px;font-weight:700}
+.doc .first{font-weight:700;font-size:1.08rem;border-left:6px solid var(--link);padding:4px 0 4px 18px;margin:28px 0}
+.doc .checks{font-weight:700;font-size:1.08rem}
+.contents{margin:28px 0}
+.contents summary{font-weight:700;cursor:pointer;padding:6px 0}
+@media (max-width:620px){.foot .in-page{grid-template-columns:minmax(0,1fr)}.top .home-link{width:100%}}
+
+.hero{background:var(--sky);overflow:hidden}
+.hero .in-page{padding-top:clamp(28px,5vw,64px);padding-bottom:0}
+.pitch h1{font-size:clamp(3rem,8.4vw,6.4rem);line-height:.95;margin:0;max-width:17ch}
+.pitch div{display:grid;grid-template-columns:minmax(0,1.7fr) minmax(0,1fr);gap:8px 56px;margin-top:22px}
+.pitch p{margin:0;font-size:1.12rem;max-width:52ch}
+.street-demo{border:0;margin:clamp(26px,3vw,38px) 0 0;padding:0;min-width:0}
+.street-demo legend{font:800 1.5rem/1.2 var(--signs);padding:0;margin:0}
+.street-demo input{position:absolute;opacity:0;pointer-events:none}
+.said{min-height:3.9em;max-width:62ch;margin-top:6px}
+.said p{display:none;margin:0}
+.street{display:grid;grid-template-columns:1.05fr 1.2fr 1.3fr 1fr;align-items:end}
+.shop{display:block;cursor:pointer;color:#fff;position:relative}
+.front{display:flex;flex-direction:column;padding:0 clamp(10px,1.6vw,22px) 0;background:var(--wall)}
+.sign{font:800 clamp(1.35rem,2.5vw,2.1rem)/1 var(--signs);padding:18px 0 14px;color:var(--ink)}
+.window{position:relative;display:block;height:clamp(118px,14vw,176px);overflow:hidden;background:var(--lamp);border:6px solid var(--frame);border-bottom-width:10px}
+.room{position:absolute;inset:0;display:flex;justify-content:center;align-items:flex-end;gap:2%}
+.room svg{width:31%;max-width:96px;height:auto;display:block;margin-bottom:-4px}
+.shutter{position:absolute;inset:0;display:grid;place-items:center;background:repeating-linear-gradient(var(--slat) 0 11px,var(--slat-line) 11px 13px);transition:transform .7s cubic-bezier(.3,.9,.3,1)}
+.count{font:800 1.15rem/1 var(--signs);background:var(--link);color:var(--on);padding:9px 14px;border-radius:99px}
+.count.quiet{background:var(--bg);color:var(--text)}
+.door{align-self:flex-start;margin:14px 0 18px;padding:8px 14px;border:2px solid var(--ink);color:var(--ink);font-weight:700;font-size:.98rem;line-height:1.2}
+.shop:hover .door{background:var(--ink);color:var(--wall)}
+.in{display:none}
+.cafe{--wall:var(--teal);--ink:#fff}
+.cafe .front::before{content:"";order:1;height:30px;margin:0 calc(clamp(10px,1.6vw,22px)*-1 + 2px);background:repeating-linear-gradient(90deg,#F6EFF4 0 22px,var(--link-2) 22px 44px);border-radius:0 0 12px 12px}
+.cafe .sign{order:0}.cafe .window{order:2;border-top:0}.cafe .door{order:3}
+.bar{--wall:var(--brick);--ink:#FFE9D9}
+.bar .front{padding-top:64px;clip-path:polygon(0 34px,18% 34px,18% 14px,34% 14px,34% 0,66% 0,66% 14px,82% 14px,82% 34px,100% 34px,100% 100%,0 100%)}
+.gym{--wall:var(--mustard);--ink:#1D151F}
+.gym .front{padding-top:8px}
+.gym .window{background:linear-gradient(90deg,transparent 32.5%,var(--frame) 32.5% 34%,transparent 34% 66%,var(--frame) 66% 67.5%,transparent 67.5%),var(--lamp)}
+.diner{--wall:var(--rose);--ink:#1D151F}
+.diner .front{padding-top:22px;border-radius:90px 90px 0 0}
+.diner .sign{text-align:center}
+.leave{background:var(--pavement);padding:14px 0;box-shadow:0 0 0 100vmax var(--pavement);clip-path:inset(0 -100vmax);display:flex;flex-wrap:wrap;gap:8px 20px;align-items:center;justify-content:space-between}
+.leave label{cursor:pointer;font-weight:700;text-decoration:underline;text-underline-offset:4px;text-decoration-thickness:2px;padding:8px 0}
+.leave p{margin:0;font-size:.95rem}
+#at-cafe:checked~.said .cafe,#at-cafe:checked~.street .cafe .in{display:block}
+#at-cafe:checked~.street .cafe .out{display:none}
+#at-cafe:checked~.street .cafe .shutter{transform:translateY(-91%)}
+#at-cafe:checked~.street .cafe .door{background:var(--ink);color:var(--wall)}
+#at-cafe:focus-visible~.street .cafe .door{outline:3px solid var(--text);outline-offset:3px}
+#at-bar:checked~.said .bar,#at-bar:checked~.street .bar .in{display:block}
+#at-bar:checked~.street .bar .out{display:none}
+#at-bar:checked~.street .bar .shutter{transform:translateY(-91%)}
+#at-bar:checked~.street .bar .door{background:var(--ink);color:var(--wall)}
+#at-bar:focus-visible~.street .bar .door{outline:3px solid var(--text);outline-offset:3px}
+#at-gym:checked~.said .gym,#at-gym:checked~.street .gym .in{display:block}
+#at-gym:checked~.street .gym .out{display:none}
+#at-gym:checked~.street .gym .shutter{transform:translateY(-91%)}
+#at-gym:checked~.street .gym .door{background:var(--ink);color:var(--wall)}
+#at-gym:focus-visible~.street .gym .door{outline:3px solid var(--text);outline-offset:3px}
+#at-diner:checked~.said .diner,#at-diner:checked~.street .diner .in{display:block}
+#at-diner:checked~.street .diner .out{display:none}
+#at-diner:checked~.street .diner .shutter{transform:translateY(-91%)}
+#at-diner:checked~.street .diner .door{background:var(--ink);color:var(--wall)}
+#at-diner:focus-visible~.street .diner .door{outline:3px solid var(--text);outline-offset:3px}
+#at-home:checked~.said .home{display:block}
+#at-home:focus-visible~.said .home{outline:3px solid var(--text);outline-offset:4px}
+#at-home:checked~.leave label{visibility:hidden}
+.night{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.7fr);gap:24px 56px}
+.night h2,.yours h2{position:sticky;top:24px;align-self:start}
+.night ol{list-style:none;margin:0;padding:0;counter-reset:s}
+.night li{counter-increment:s;display:grid;grid-template-columns:3.2rem 1fr;margin:0 0 30px}
+.night li::before{content:counter(s);font:800 3rem/.9 var(--signs);color:var(--link)}
+.night h3{margin:2px 0 4px}
+.night p{margin:0;max-width:52ch}
+.rule{background:var(--brick);color:#FFE9D9}
+.rule .in-page{padding-block:clamp(40px,7vw,88px)}
+.rule h2{font-size:clamp(2.6rem,7.4vw,6rem);line-height:.95;margin:0;max-width:none}
+.rule p{max-width:52ch;margin:18px 0 0;font-size:1.1rem}
+.yours{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.7fr);gap:24px 56px}
+.yours dl{margin:0}
+.yours dt{font:800 1.35rem/1.2 var(--signs)}
+.yours dd{margin:4px 0 26px;max-width:56ch}
+.notice{border:3px solid var(--text);padding:18px 20px;margin:8px 0 0;max-width:60ch}
+.notice p{margin:0 0 8px;font-weight:700}
+.notice p:last-child{margin:0;font-weight:400}
+.pay{background:var(--raised)}
+.pay .in-page{display:grid;grid-template-columns:1fr 1fr;gap:28px 56px}
+.pay h2{margin-top:0}
+.pay p{max-width:48ch}
+@media (max-width:760px){
+.pitch div,.night,.yours,.pay .in-page{grid-template-columns:minmax(0,1fr)}
+.night h2,.yours h2{position:static}
+.pitch h1{font-size:clamp(2.9rem,14.5vw,5rem)}
+.street{grid-template-columns:1fr 1fr;row-gap:0}
+.street .cafe,.street .bar{border-bottom:16px solid var(--pavement)}
+.said{min-height:6.4em}
+.cafe .front{padding-top:22px}
+}
+@media (prefers-reduced-motion:reduce){.shutter{transition:none}}
+</style>
+</head>
+<body>
+<a class="skip" href="#main">Skip to the text</a>
+<header class="top">
+<a class="home-link" href="/"><svg viewBox="4 2 16 20" aria-hidden="true"><path d="M17.66 11.2C17.43 10.9 17.15 10.64 16.89 10.38C16.22 9.78 15.46 9.35 14.82 8.72C13.33 7.26 13 4.85 13.95 3C13 3.23 12.17 3.75 11.46 4.32C8.87 6.4 7.85 10.07 9.07 13.22C9.11 13.32 9.15 13.42 9.15 13.55C9.15 13.77 9 13.97 8.8 14.05C8.57 14.15 8.33 14.09 8.14 13.93C8.08 13.88 8.04 13.83 8 13.76C6.87 12.33 6.69 10.28 7.45 8.64C5.78 10 4.87 12.3 5 14.47C5.06 14.97 5.12 15.47 5.29 15.97C5.43 16.57 5.7 17.17 6 17.7C7.08 19.43 8.95 20.67 10.96 20.92C13.1 21.19 15.39 20.8 17.03 19.32C18.86 17.66 19.5 15 18.56 12.72L18.43 12.46C18.22 12 17.66 11.2 17.66 11.2Z"/></svg>Hibela</a>
+<a href="/#how">How it works</a>
+<a href="/#control">Who sees you</a>
+<a href="/help/">Help</a>
+</header>
+<main id="main">
+<section class="hero">
+<div class="in-page">
+<div class="pitch">
+<h1>You have to be there to see who is there.</h1>
+<div>
+<p>Hibela is a dating app for people who are already out. Check in at a bar, a cafe or a gym, and see who in the same place is open to meeting.</p>
+<p><b>It is not in the app stores yet.</b> We are finishing it now.</p>
+</div>
+</div>
+<fieldset class="street-demo">
+<legend>Try it: where are you right now?</legend>
+<input type="radio" name="at" id="at-home" aria-label="At home" checked>
+<input type="radio" name="at" id="at-cafe" aria-label="At the cafe">
+<input type="radio" name="at" id="at-bar" aria-label="At the bar">
+<input type="radio" name="at" id="at-gym" aria-label="At the gym">
+<input type="radio" name="at" id="at-diner" aria-label="At the diner">
+<div class="said" aria-live="polite">
+<p class="home">You’re at home. You can see how busy a place is, but never who is inside. Pick a place to go in.</p>
+<p class="cafe">You’re at the cafe, and so are Maya, Theo and Ana. You can see them now, and they can see you.</p>
+<p class="bar">You’re at the bar, and so are Jules, Dee and Marco. You can see them now, and they can see you.</p>
+<p class="gym">You’re at the gym, and so are Kai, Renee and Sam. You can see them now, and they can see you.</p>
+<p class="diner">You’re at the diner with Noor and Eli. From outside it only said “quiet”, because Hibela shows no number until five people are there.</p>
+</div>
+<div class="street">
+<label class="shop cafe" for="at-cafe">
+<span class="front"><span class="sign">The cafe</span>
+<span class="window" aria-hidden="true"><span class="room"><svg viewBox="0 0 60 78"><path fill="#F0E4D2" d="M4 78c0-17 9-25 26-25s26 8 26 25z"/><path fill="#C68A5E" d="M24 42h12v14c-3 4-9 4-12 0z"/><ellipse fill="#C68A5E" cx="30" cy="30" rx="13" ry="16"/><g fill="#2B1A14"><path d="M14 30c-5-4-3-10 0-12 0-6 5-9 8-8 3-5 13-5 16 0 4-1 8 3 8 8 4 3 4 9 0 12-1-8-6-12-16-12s-15 4-16 12z"/></g><path d="M25 38c3 3 7 3 10 0" fill="none" stroke="#1D151F" stroke-width="1.8" stroke-linecap="round"/><g fill="#1D151F"><circle cx="25" cy="30" r="1.6"/><circle cx="35" cy="30" r="1.6"/></g></svg><svg viewBox="0 0 60 78"><path fill="#23466B" d="M4 78c0-17 9-25 26-25s26 8 26 25z"/><path fill="#F0C8A4" d="M24 42h12v14c-3 4-9 4-12 0z"/><ellipse fill="#F0C8A4" cx="30" cy="30" rx="13" ry="16"/><g fill="#8A4B22"><path d="M17 27c-2-14 6-20 13-20s15 6 13 20c-2-7-5-10-13-10s-11 3-13 10z"/></g><path d="M25 38c3 3 7 3 10 0" fill="none" stroke="#1D151F" stroke-width="1.8" stroke-linecap="round"/><g fill="#1D151F"><circle cx="25" cy="30" r="1.6"/><circle cx="35" cy="30" r="1.6"/></g></svg><svg viewBox="0 0 60 78"><path fill="#BD3510" d="M4 78c0-17 9-25 26-25s26 8 26 25z"/><path fill="#E3AE86" d="M24 42h12v14c-3 4-9 4-12 0z"/><ellipse fill="#E3AE86" cx="30" cy="30" rx="13" ry="16"/><g fill="#1E1718"><path d="M14 52c-2-10 1-15 1-24C15 13 22 7 30 7s15 6 15 21c0 9 3 14 1 24l-8 2V28c0-6-3-10-8-10s-8 4-8 10v26z"/></g><path d="M25 38c3 3 7 3 10 0" fill="none" stroke="#1D151F" stroke-width="1.8" stroke-linecap="round"/><g fill="#1D151F"><circle cx="25" cy="30" r="1.6"/><circle cx="35" cy="30" r="1.6"/></g></svg></span><span class="shutter"><span class="count">6 here</span></span></span>
+<span class="door"><span class="out">I’m here</span><span class="in">You’re here</span></span></span>
+</label>
+<label class="shop bar" for="at-bar">
+<span class="front"><span class="sign">The bar</span>
+<span class="window" aria-hidden="true"><span class="room"><svg viewBox="0 0 60 78"><path fill="#1F5F5B" d="M4 78c0-17 9-25 26-25s26 8 26 25z"/><path fill="#F3D0B0" d="M24 42h12v14c-3 4-9 4-12 0z"/><ellipse fill="#F3D0B0" cx="30" cy="30" rx="13" ry="16"/><g fill="#D9A441"><circle cx="30" cy="6" r="6"/><path d="M16 29C14 14 22 9 30 9s16 5 14 20c-2-8-6-11-14-11s-12 3-14 11z"/></g><path d="M25 38c3 3 7 3 10 0" fill="none" stroke="#1D151F" stroke-width="1.8" stroke-linecap="round"/><g fill="#1D151F"><circle cx="25" cy="30" r="1.6"/><circle cx="35" cy="30" r="1.6"/></g></svg><svg viewBox="0 0 60 78"><path fill="#E9B949" d="M4 78c0-17 9-25 26-25s26 8 26 25z"/><path fill="#8B5A3C" d="M24 42h12v14c-3 4-9 4-12 0z"/><ellipse fill="#8B5A3C" cx="30" cy="30" rx="13" ry="16"/><g fill="#17110F"><path d="M17 27c-2-14 6-20 13-20s15 6 13 20c-2-7-5-10-13-10s-11 3-13 10z"/></g><path d="M25 38c3 3 7 3 10 0" fill="none" stroke="#1D151F" stroke-width="1.8" stroke-linecap="round"/><g fill="#1D151F"><circle cx="25" cy="30" r="1.6"/><circle cx="35" cy="30" r="1.6"/></g></svg><svg viewBox="0 0 60 78"><path fill="#F6EFF4" d="M4 78c0-17 9-25 26-25s26 8 26 25z"/><path fill="#DDA77C" d="M24 42h12v14c-3 4-9 4-12 0z"/><ellipse fill="#DDA77C" cx="30" cy="30" rx="13" ry="16"/><g fill="#3A2418"><path d="M16 22c0-9 6-14 14-14s14 5 14 14h7v4H16z"/></g><path d="M25 38c3 3 7 3 10 0" fill="none" stroke="#1D151F" stroke-width="1.8" stroke-linecap="round"/><g fill="#1D151F"><circle cx="25" cy="30" r="1.6"/><circle cx="35" cy="30" r="1.6"/></g></svg></span><span class="shutter"><span class="count">14 here</span></span></span>
+<span class="door"><span class="out">I’m here</span><span class="in">You’re here</span></span></span>
+</label>
+<label class="shop gym" for="at-gym">
+<span class="front"><span class="sign">The gym</span>
+<span class="window" aria-hidden="true"><span class="room"><svg viewBox="0 0 60 78"><path fill="#0A62B8" d="M4 78c0-17 9-25 26-25s26 8 26 25z"/><path fill="#EBC09A" d="M24 42h12v14c-3 4-9 4-12 0z"/><ellipse fill="#EBC09A" cx="30" cy="30" rx="13" ry="16"/><g fill="#15120F"><path d="M17 27c-2-14 6-20 13-20s15 6 13 20c-2-7-5-10-13-10s-11 3-13 10z"/></g><path d="M25 38c3 3 7 3 10 0" fill="none" stroke="#1D151F" stroke-width="1.8" stroke-linecap="round"/><g fill="#1D151F"><circle cx="25" cy="30" r="1.6"/><circle cx="35" cy="30" r="1.6"/></g></svg><svg viewBox="0 0 60 78"><path fill="#FF7A55" d="M4 78c0-17 9-25 26-25s26 8 26 25z"/><path fill="#7A4B32" d="M24 42h12v14c-3 4-9 4-12 0z"/><ellipse fill="#7A4B32" cx="30" cy="30" rx="13" ry="16"/><g fill="#1A1210"><circle cx="30" cy="6" r="6"/><path d="M16 29C14 14 22 9 30 9s16 5 14 20c-2-8-6-11-14-11s-12 3-14 11z"/></g><path d="M25 38c3 3 7 3 10 0" fill="none" stroke="#1D151F" stroke-width="1.8" stroke-linecap="round"/><g fill="#1D151F"><circle cx="25" cy="30" r="1.6"/><circle cx="35" cy="30" r="1.6"/></g></svg><svg viewBox="0 0 60 78"><path fill="#33283A" d="M4 78c0-17 9-25 26-25s26 8 26 25z"/><path fill="#F2CDB0" d="M24 42h12v14c-3 4-9 4-12 0z"/><ellipse fill="#F2CDB0" cx="30" cy="30" rx="13" ry="16"/><g fill="#A5552B"><path d="M16 22c0-9 6-14 14-14s14 5 14 14h7v4H16z"/></g><path d="M25 38c3 3 7 3 10 0" fill="none" stroke="#1D151F" stroke-width="1.8" stroke-linecap="round"/><g fill="#1D151F"><circle cx="25" cy="30" r="1.6"/><circle cx="35" cy="30" r="1.6"/></g></svg></span><span class="shutter"><span class="count">9 here</span></span></span>
+<span class="door"><span class="out">I’m here</span><span class="in">You’re here</span></span></span>
+</label>
+<label class="shop diner" for="at-diner">
+<span class="front"><span class="sign">The diner</span>
+<span class="window" aria-hidden="true"><span class="room"><svg viewBox="0 0 60 78"><path fill="#0B7547" d="M4 78c0-17 9-25 26-25s26 8 26 25z"/><path fill="#D9A273" d="M24 42h12v14c-3 4-9 4-12 0z"/><ellipse fill="#D9A273" cx="30" cy="30" rx="13" ry="16"/><g fill="#22181A"><path d="M14 52c-2-10 1-15 1-24C15 13 22 7 30 7s15 6 15 21c0 9 3 14 1 24l-8 2V28c0-6-3-10-8-10s-8 4-8 10v26z"/></g><path d="M25 38c3 3 7 3 10 0" fill="none" stroke="#1D151F" stroke-width="1.8" stroke-linecap="round"/><g fill="#1D151F"><circle cx="25" cy="30" r="1.6"/><circle cx="35" cy="30" r="1.6"/></g></svg><svg viewBox="0 0 60 78"><path fill="#8A5700" d="M4 78c0-17 9-25 26-25s26 8 26 25z"/><path fill="#F4D6BC" d="M24 42h12v14c-3 4-9 4-12 0z"/><ellipse fill="#F4D6BC" cx="30" cy="30" rx="13" ry="16"/><g fill="#6B6470"><path d="M14 30c-5-4-3-10 0-12 0-6 5-9 8-8 3-5 13-5 16 0 4-1 8 3 8 8 4 3 4 9 0 12-1-8-6-12-16-12s-15 4-16 12z"/></g><path d="M25 38c3 3 7 3 10 0" fill="none" stroke="#1D151F" stroke-width="1.8" stroke-linecap="round"/><g fill="#1D151F"><circle cx="25" cy="30" r="1.6"/><circle cx="35" cy="30" r="1.6"/></g></svg></span><span class="shutter"><span class="count quiet">Quiet</span></span></span>
+<span class="door"><span class="out">I’m here</span><span class="in">You’re here</span></span></span>
+</label>
+</div>
+<div class="leave"><label for="at-home">Go back home</label><p>Made-up people and places.</p></div>
+</fieldset>
+</div>
+</section>
+
+<section class="in-page night" id="how">
+<h2>How a night on Hibela goes</h2>
+<ol>
+<li><div><h3>You check in</h3><p>Open the map and tap “I’m here”. It only works when you really are at the place.</p></div></li>
+<li><div><h3>You say yes or no</h3><p>You see the people there who want to meet someone, and they see you. If you say no, they are not told.</p></div></li>
+<li><div><h3>You both said yes</h3><p>That is a match. Now you can write to each other, and you both know the other one is in the room.</p></div></li>
+<li><div><h3>You go and say hi</h3><p>Turn on “Come say hi” and your match knows they are welcome. The hardest part, wondering if they want you to come over, is gone.</p></div></li>
+</ol>
+</section>
+
+<section class="rule">
+<div class="in-page">
+<h2>No match means don’t approach.</h2>
+<p>This is the first rule for everyone on Hibela. If you did not both say yes, you leave the other person alone. People who break it can lose their account for good.</p>
+</div>
+</section>
+
+<section class="in-page yours" id="control">
+<h2>You decide who sees you</h2>
+<div>
+<dl>
+<dt>The map shows places, never people</dt>
+<dd>There is no dot for you. From outside, a place shows only a number, and only when five or more people are there.</dd>
+<dt>Hide from people you know</dt>
+<dd>You can hide from everyone in your phone’s contacts. We use the numbers for that and nothing else, and we never message them.</dd>
+<dt>Go invisible, or be seen only by people you like</dt>
+<dd>Switch yourself off whenever you want, or choose that only people you said yes to can see you.</dd>
+<dt>The “I feel unsafe” button</dt>
+<dd>It hides you right away. From there you can call 911 or send a friend your location.</dd>
+<dt>A person looks at every selfie</dt>
+<dd>Before anyone can check in, someone on our team compares a selfie with their photos.</dd>
+</dl>
+<div class="notice"><p>HIBELA DOES NOT CONDUCT CRIMINAL BACKGROUND CHECKS OR SCREENINGS ON ITS MEMBERS.</p><p>A selfie check only compares pictures. It does not tell us who someone is or what they have done. Meet in public, and read our <a href="/help/#tips">tips for meeting people</a>.</p></div>
+</div>
+</section>
+
+<section class="pay">
+<div class="in-page">
+<div>
+<h2>What the flames mean</h2>
+<p>A profile can have up to five flames. They come from the yes and no answers people get, a bit like a chess rating: a yes from someone with a high level counts for more.</p>
+<p>Only you can see your exact level.</p>
+</div>
+<div>
+<h2>What it costs</h2>
+<p>Hibela will be free to use, with ads. You can pay to remove the ads, or for a plan that also shows you earlier and gives you more super likes.</p>
+<p>Nobody can see who pays. Blocking, reporting and hiding are free for everyone.</p>
+</div>
+</div>
+</section>
+
+</main>
+<footer class="foot">
+<div class="in-page">
+<div>
+<ul>
+<li><a href="/terms/">Terms and Conditions</a></li>
+<li><a href="/privacy/">Privacy Policy</a></li>
+<li><a href="/help/">Help</a></li>
+<li><a href="/delete-account/">Delete your account</a></li>
+</ul>
+</div>
+<div>
+<p>For adults only. You must be 18 or older.</p>
+<p>EP Capital Trading LLC, PO Box 6154, Burbank, CA 91510<br><a href="mailto:support@hibela.com">support@hibela.com</a>, <span class="tel">+1 (912) 268-1034</span></p>
+</div>
+</div>
+</footer>
+</body>
+</html>
